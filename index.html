@@ -898,7 +898,10 @@ const lookup=k=>{const [c,g,i]=k.split("-");return MENU.find(x=>x.id===c).groups
 
 /* ---- navigation ---- */
 function toContent(){
-  const y=contentEl.getBoundingClientRect().top+window.scrollY-$(".stick").offsetHeight-8;
+  /* Keep the category tabs visible when switching menu sections */
+  const menuNav=document.querySelector(".menu-nav-area");
+  const target=menuNav||contentEl;
+  const y=target.getBoundingClientRect().top+window.scrollY-$(".stick").offsetHeight-8;
   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
 }
 let io;
