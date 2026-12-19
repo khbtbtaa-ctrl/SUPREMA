@@ -652,6 +652,30 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:380px){
  .site-nav a{font-size:.66rem;padding:6px 7px}
 }
+
+/* Refined cart checkout and delivery details */
+.s-form{padding:18px 20px 22px;background:linear-gradient(180deg,#fffdf9 0%,#f8f5ee 100%);border-top:1px solid #e9e1d4;max-height:60vh}
+.form-intro{padding:2px 0 13px;margin-bottom:5px;border-bottom:1px solid #eee7dc}
+.form-kicker{display:inline-block;color:#9b7626;background:#f4ecd9;border:1px solid #eadbb7;border-radius:30px;padding:4px 10px;font-size:.7rem;font-weight:800;margin-bottom:7px}
+.form-intro .fh{font-family:'El Messiri','Alexandria',sans-serif;font-size:1.35rem;color:#20384b;margin:0}
+.form-intro p{font-size:.78rem;color:#817d73;margin:2px 0 0}
+.field{margin-top:12px}
+.s-form .field label{font-size:.78rem;color:#43515a;font-weight:800;margin:0 0 6px}
+.s-form .field label span{font-weight:500;color:#999186}
+.s-form .field input,.s-form .field textarea{display:block;width:100%;min-height:45px;padding:11px 13px;background:#fff;border:1px solid #e4ddd1;border-radius:11px;color:#263746;font-family:inherit;font-size:.9rem;transition:border-color .18s,box-shadow .18s}
+.s-form .field textarea{height:68px;min-height:68px;resize:vertical}
+.s-form .field input::placeholder,.s-form .field textarea::placeholder{color:#b0aaa0;font-size:.82rem}
+.s-form .field input:focus,.s-form .field textarea:focus{outline:0;border-color:#c69a39;box-shadow:0 0 0 3px rgba(217,173,67,.13)}
+.total-card{margin:16px 0 12px;padding:12px 14px;background:#f0ece3;border:1px solid #e6dece;border-radius:13px}
+.total-card .tot{margin:0;color:#20384b;font-size:1rem}
+.total-card .tot span:last-child{font-size:1.25rem;color:#9b7626}
+.total-card .small{margin:3px 0 0;font-size:.72rem}
+.s-form .send{display:flex;justify-content:space-between;align-items:center;padding:13px 17px;background:#20384b;color:#f7e6b6;border:1px solid #20384b;border-radius:12px;font-family:inherit;font-size:.94rem;box-shadow:0 5px 14px rgba(32,56,75,.13)}
+.s-form .send span:last-child{font-size:1.2rem;line-height:1}
+.s-form .send:hover{background:#294a61}
+.s-form .err{margin-top:8px}
+@media(max-width:600px){.s-form{padding:15px 16px 20px}.form-intro .fh{font-size:1.22rem}}
+
 </style>
 </head>
 <body>
@@ -717,14 +741,13 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="s-head"><h3>طلبك</h3><button class="x" id="closeCart" aria-label="إغلاق">&times;</button></div>
   <div class="s-body" id="cartBody"></div>
   <div class="s-form">
-    <div class="fh">بياناتك عشان نوصلك الطلب</div>
-    <label for="fName">الاسم</label><input id="fName" autocomplete="name">
-    <label for="fPhone">رقم الموبايل</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel">
-    <label for="fAddr">العنوان بالتفصيل</label><textarea id="fAddr" placeholder="الشارع، أقرب علامة، رقم العمارة والدور"></textarea>
-    <label for="fNote">ملاحظات (اختياري)</label><input id="fNote">
-    <div class="tot"><span>الإجمالي</span><span id="total">0 ج</span></div>
-    <div class="small">السعر بدون خدمة التوصيل.</div>
-    <button class="send" id="send">ابعت الطلب على واتساب</button>
+    <div class="form-intro"><span class="form-kicker">إتمام الطلب</span><div class="fh">بيانات التوصيل</div><p>اكتب بياناتك عشان نجهز طلبك ونوصله لحد عندك.</p></div>
+    <div class="field"><label for="fName">الاسم</label><input id="fName" autocomplete="name" placeholder="اكتب اسمك"></div>
+    <div class="field"><label for="fPhone">رقم الموبايل</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+    <div class="field"><label for="fAddr">العنوان بالتفصيل</label><textarea id="fAddr" placeholder="الشارع، أقرب علامة، رقم العمارة والدور"></textarea></div>
+    <div class="field"><label for="fNote">ملاحظات <span>(اختياري)</span></label><input id="fNote" placeholder="أي تفاصيل إضافية للطلب"></div>
+    <div class="total-card"><div class="tot"><span>إجمالي الطلب</span><span id="total">0 ج</span></div><div class="small">لا يشمل خدمة التوصيل</div></div>
+    <button class="send" id="send"><span>تأكيد الطلب عبر واتساب</span><span aria-hidden="true">←</span></button>
     <div class="err" id="err"></div>
   </div>
 </aside>
@@ -978,10 +1001,19 @@ $("#send").onclick=()=>{
   err.textContent="";
   const ids=Object.keys(cart);
   const total=ids.reduce((a,k)=>a+cart[k].q*cart[k].p,0);
-  let m="*طلب جديد من موقع سوبريما*\n\n";
-  ids.forEach((k,i)=>{const c=cart[k];m+=`${i+1}) ${c.n}${c.l?" ("+c.l+")":""} × ${c.q} = ${c.q*c.p} ج\n`});
-  m+=`\n*الإجمالي:* ${total} ج (بدون التوصيل)\n\n*الاسم:* ${name}\n*الموبايل:* ${phone}\n*العنوان:* ${addr}\n`;
-  if(note)m+=`*ملاحظات:* ${note}\n`;
+  let m="🍕 *SUPREMA | طلب جديد*\\n";
+  m+="━━━━━━━━━━━━━━━━━━\\n";
+  m+="🧾 *تفاصيل الطلب*\\n";
+  ids.forEach((k,i)=>{const c=cart[k];m+=`\\n*${i+1}. ${c.n}*${c.l?" — "+c.l:""}\\n   الكمية: ${c.q}  |  السعر: ${c.q*c.p} جنيه\\n`});
+  m+="\\n━━━━━━━━━━━━━━━━━━\\n";
+  m+=`💰 *الإجمالي: ${total} جنيه*\\n`;
+  m+="_(غير شامل التوصيل)_\\n";
+  m+="━━━━━━━━━━━━━━━━━━\\n";
+  m+="📍 *بيانات العميل*\\n";
+  m+=`👤 الاسم: ${name}\\n📞 الموبايل: ${phone}\\n🏠 العنوان: ${addr}\\n`;
+  if(note)m+=`📝 ملاحظات: ${note}\\n`;
+  m+="━━━━━━━━━━━━━━━━━━\\n";
+  m+="شكراً لاختيارك SUPREMA ❤️";
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,"_blank");
 };
 renderCart();
