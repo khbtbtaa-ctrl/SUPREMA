@@ -417,22 +417,26 @@ footer a{color:#9b7626}
 }
 
 
-/* Category-wide photographic atmosphere */
+/* Category-wide photographic atmosphere — visible through menu layers */
 #content{max-width:900px}
 .panel{position:relative;isolation:isolate;padding:18px 14px 26px;margin:0 -14px;border-radius:24px;overflow:hidden}
-.panel::before{content:"";position:absolute;inset:0;z-index:-1;background-position:center top;background-size:cover;background-repeat:no-repeat;opacity:1;transform:scale(1.015)}
-#p-pizza::before{background-image:linear-gradient(180deg,rgba(20,39,53,.28),rgba(20,39,53,.42)),url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85")}
-#p-fatayer::before{background-image:linear-gradient(180deg,rgba(20,39,53,.28),rgba(20,39,53,.42)),url("https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1800&q=85")}
-#p-tortilla::before{background-image:linear-gradient(180deg,rgba(20,39,53,.28),rgba(20,39,53,.42)),url("https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=1800&q=85")}
-#p-crepe::before{background-image:linear-gradient(180deg,rgba(20,39,53,.28),rgba(20,39,53,.42)),url("https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1800&q=85")}
-.panel .p-head{border-bottom-color:rgba(255,255,255,.25)}
-.panel .p-head h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.panel .p-head small{background:rgba(255,255,255,.92);color:#34414a}
-.panel .jump a{color:#f5d98f;border-color:rgba(245,217,143,.8);background:rgba(20,39,53,.25)}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:1;transform:scale(1.015)}
+#p-pizza::before{background-image:linear-gradient(rgba(20,39,53,.12),rgba(20,39,53,.18)),url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85")}
+#p-fatayer::before{background-image:linear-gradient(rgba(20,39,53,.12),rgba(20,39,53,.18)),url("https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1800&q=85")}
+#p-tortilla::before{background-image:linear-gradient(rgba(20,39,53,.12),rgba(20,39,53,.18)),url("https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=1800&q=85")}
+#p-crepe::before{background-image:linear-gradient(rgba(20,39,53,.12),rgba(20,39,53,.18)),url("https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1800&q=85")}
+.panel .p-head{border-bottom-color:rgba(255,255,255,.4)}
+.panel .p-head h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.panel .p-head small{background:rgba(255,255,255,.88);color:#34414a}
+.panel .jump a{color:#fff0bd;border-color:rgba(255,240,189,.9);background:rgba(20,39,53,.35)}
 .panel .jump a:hover{background:#e2bd63;color:#203040}
-.panel .group{background:rgba(255,253,249,.82);backdrop-filter:blur(2px);border-color:rgba(255,255,255,.65);box-shadow:0 12px 34px rgba(5,18,28,.18)}
-.panel .note{color:#fff;background:rgba(20,39,53,.38);padding:12px 14px;border-radius:12px;border-right-color:#e2bd63}
-@media(max-width:600px){.panel{margin:0 -10px;padding:14px 10px 22px;border-radius:18px}.panel .group{padding:14px 12px 8px}}
+/* Remove the opaque section sheet; let the photo fill the entire menu area */
+.panel .group{background:transparent!important;backdrop-filter:none;border:1px solid rgba(255,255,255,.32);box-shadow:none;padding:16px 14px 10px}
+.panel .g-name{background:rgba(255,253,249,.88);color:#20384b;display:inline-flex}
+.panel .card{background:rgba(255,253,249,.72)!important;border-color:rgba(255,255,255,.72);backdrop-filter:blur(3px);box-shadow:0 8px 24px rgba(5,18,28,.13)}
+.panel .card:hover{background:rgba(255,253,249,.84)!important}
+.panel .note{color:#fff;background:rgba(20,39,53,.5);padding:12px 14px;border-radius:12px;border-right-color:#e2bd63}
+@media(max-width:600px){.panel{margin:0 -10px;padding:14px 10px 22px;border-radius:18px}.panel .group{padding:12px 8px 8px}.panel .card{background:rgba(255,253,249,.68)!important}}
 </style>
 </head>
 <body>
