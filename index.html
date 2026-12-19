@@ -459,6 +459,36 @@ footer a{color:#9b7626}
   .p-head h2{font-size:1.55rem}
   .p-head small{font-size:.72rem;padding:4px 9px}
 }
+
+/* Final visual fixes: clear category title, translucent menu, restore hover feedback */
+.panel .p-head h2{
+  color:#fff!important;
+  background:rgba(24,54,74,.88);
+  padding:5px 16px 7px;
+  border-radius:10px;
+  text-shadow:0 2px 7px rgba(0,0,0,.25);
+}
+.panel .group{
+  background:rgba(255,253,249,.74)!important;
+  border-color:rgba(255,255,255,.62)!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+.panel .card{
+  background:rgba(255,253,249,.62)!important;
+  transition:background .22s ease,transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  backdrop-filter:blur(4px)!important;
+  -webkit-backdrop-filter:blur(4px)!important;
+}
+.panel .card:hover{
+  background:rgba(255,255,255,.94)!important;
+  transform:translateY(-4px);
+  border-color:#d9ad43!important;
+  box-shadow:0 13px 28px rgba(24,54,74,.16)!important;
+}
+.tab{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.tab:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(10,25,35,.18)}
+
 </style>
 </head>
 <body>
@@ -623,7 +653,7 @@ MENU.forEach((c,ci)=>{
 
   const p=document.createElement("section");
   p.className="panel"+(ci==0?" on":"");p.id="p-"+c.id;
-  const categoryPhotos={pizza:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=85",fatayer:"https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=500&q=85",tortilla:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=85",crepe:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=85"};
+  const categoryPhotos={pizza:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=85",fatayer:"https://images.deliveryhero.io/image/talabat/MenuItems/%D9%81%D8%B7%D9%8A%D8%B1_%D8%B3%D8%AC%D9%82_637496022228014603.jpg",tortilla:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=85",crepe:"https://images.deliveryhero.io/image/talabat/MenuItems/Super_Crunchy_Crepe638944897545319666.jpg"};
   let h=`<div class="p-head"><div class="p-title"><img class="p-thumb" src="${categoryPhotos[c.id]}" alt="${c.t}" loading="lazy"><div class="p-title-copy"><h2>${c.t}</h2><small>${c.sub||""}</small></div></div></div>`;
   if(c.groups.filter(g=>g.g).length>1)
     h+=`<div class="jump">${c.groups.map((g,k)=>g.g?`<a href="#g-${c.id}-${k}">${g.g}</a>`:"").join("")}</div>`;
