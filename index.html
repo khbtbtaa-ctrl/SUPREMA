@@ -296,6 +296,45 @@ footer a{color:#9b7626}
  .card{padding:14px}
 }
 
+
+/* Editorial menu layout: give each dish a clear, intentional row */
+#content{max-width:820px}
+.p-head{margin:22px 0 14px;padding-bottom:12px;border-bottom:1px solid #ded4c3}
+.p-head h2{font-size:2rem}
+.p-head small{background:#eee7da;color:#746344;padding:6px 12px;border-radius:30px}
+.group{margin-top:22px;padding:18px 20px 8px;background:#fffdf9;border:1px solid #e8dfd1;border-radius:20px;box-shadow:0 8px 25px rgba(32,43,53,.045)}
+.g-name{display:flex;align-items:center;gap:12px;background:transparent;color:#20384b;box-shadow:none;border-radius:0;padding:0 0 12px;margin:0 0 4px;font-size:1.35rem}
+.g-name:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d9ad43)}
+.grid{grid-template-columns:1fr;gap:0}
+.card{display:grid;grid-template-columns:minmax(150px,1fr) minmax(210px,1.35fr) minmax(170px,.9fr);align-items:center;gap:16px;padding:16px 4px;background:transparent;border:0;border-bottom:1px solid #eee8de;border-radius:0;box-shadow:none;opacity:1;transform:none}
+.card:last-child{border-bottom:0}
+.card:hover{background:linear-gradient(90deg,rgba(226,189,99,.09),transparent);border-color:#e6d6b5;box-shadow:none}
+.card.has{background:#fbf6e9;box-shadow:inset -3px 0 #d9ad43;border-color:#eee2c8}
+.ct{justify-content:flex-start;min-width:0}
+.ct h3{font-family:'El Messiri','Alexandria',sans-serif;font-size:1.18rem;font-weight:700;color:#20384b}
+.inb{margin-right:auto;flex:none}
+.szs{gap:5px}
+.sz{border:1px solid #e8e0d4;background:#faf8f3;border-radius:9px;padding:6px 2px}
+.sz span{font-size:.7rem}
+.sz b{font-size:1.02rem}
+.one{font-size:.8rem}
+.one b{font-size:1.35rem}
+.buy{margin:0;align-items:center}
+.qs{height:38px}
+.qs button{width:31px}
+.addb{height:38px;font-size:.83rem;padding:0 10px}
+.addb i{font-size:.78rem;padding:2px 8px}
+@media(max-width:680px){
+ #content{max-width:100%}
+ .group{padding:14px 14px 5px;border-radius:16px}
+ .card{grid-template-columns:1fr;gap:9px;padding:14px 2px}
+ .ct h3{font-size:1.12rem}
+ .szs{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+ .buy{max-width:340px;width:100%;margin-top:1px}
+ .p-head{align-items:flex-start}
+ .p-head h2{font-size:1.6rem}
+}
+
 </style>
 </head>
 <body>
