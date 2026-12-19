@@ -595,6 +595,12 @@ footer{border-top-color:#343e43!important;color:#aeb6b8!important}footer h4{colo
 
 /* Center the three ordering steps on desktop */
 @media(min-width:760px){.how{justify-content:center!important}.how div{flex:0 1 280px!important;justify-content:center!important}}
+
+/* Desktop: center the ordering steps as one balanced row */
+@media(min-width:601px){
+  .how{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;width:100%!important;max-width:864px!important;margin:4px auto 22px!important;justify-content:center!important;}
+  .how>div{width:100%!important;min-width:0!important;flex:none!important;justify-content:center!important;text-align:center!important;}
+}
 </style>
 </head>
 <body>
