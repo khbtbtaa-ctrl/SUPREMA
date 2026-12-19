@@ -511,7 +511,17 @@ footer a{color:#9b7626}
 }
 
 /* SUPREMA: unified charcoal, graphite and warm gold palette */
-/* SUPREMA: compact, obvious size choices */
+/* SUPREMA: sleek single-row size choices */
+.szs{display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:5px!important;margin:6px 0 9px!important}
+.szs::before{content:"اختار الحجم";grid-column:1/-1;color:#b9c1c2;font-size:.68rem;font-weight:700;text-align:right;padding:0 2px}
+.sz{cursor:pointer!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;background:#242e33!important;border:1px solid #46545a!important;border-radius:9px!important;min-width:0!important;min-height:43px!important;padding:5px 2px!important;box-shadow:none!important;transition:background .16s,border-color .16s!important}
+.sz span{font-size:clamp(.62rem,2.5vw,.74rem)!important;color:#e0e4e2!important;font-weight:700!important;white-space:nowrap!important}
+.sz b{font-size:clamp(.72rem,2.8vw,.86rem)!important;color:#e2b85f!important;font-weight:800!important;white-space:nowrap!important}
+.sz:hover{border-color:#d9ad55!important;background:#303a3f!important;transform:none!important}
+.sz.on{background:#dfb65e!important;border:1px solid #f0d28e!important;box-shadow:0 2px 8px rgba(217,173,85,.16)!important}
+.sz.on span,.sz.on b{color:#171d21!important}
+@media(max-width:360px){.szs{gap:3px!important}.sz{min-height:40px!important;padding:4px 1px!important}.sz span{font-size:.6rem!important}.sz b{font-size:.7rem!important}}
+
 .szs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:6px 0 9px!important}
 .szs::before{content:"اختار الحجم";grid-column:1/-1;color:#b9c1c2;font-size:.68rem;font-weight:700;text-align:right;padding:0 2px}
 .sz{cursor:pointer!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;background:#242e33!important;border:1px solid #46545a!important;border-radius:9px!important;min-height:39px!important;padding:6px 9px!important;box-shadow:none!important;transition:background .16s,border-color .16s!important}
