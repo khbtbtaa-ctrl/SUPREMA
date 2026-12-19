@@ -82,6 +82,11 @@ input,textarea{font-family:inherit}
 @keyframes floaty{50%{transform:translateY(-12px) rotate(14deg)}}
 @keyframes pop{from{opacity:0;scale:.2}}
 
+.hero-photo{position:relative;width:min(420px,100%);aspect-ratio:4/3;margin:auto;border-radius:26px;overflow:hidden;border:1px solid #393b3e;box-shadow:0 22px 55px rgba(0,0,0,.38)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,.13),transparent 55%,rgba(0,0,0,.22));pointer-events:none}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.hero-photo:hover img{transform:scale(1.035)}
+
 /* panels */
 .panel{display:none}
 .panel.on{display:block;animation:fade .4s ease}
@@ -215,7 +220,7 @@ footer a{display:block;color:var(--orange);text-decoration:none;direction:ltr;te
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
     </div>
-    <div class="hero-mark" aria-hidden="true"><span>SUPREMA</span><b>طعم يستاهل التجربة</b><i>✦</i></div>
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="بيتزا سوبريما" fetchpriority="high"></div>
   </div>
 </section>
 
