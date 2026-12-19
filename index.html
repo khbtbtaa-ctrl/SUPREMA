@@ -580,6 +580,17 @@ footer{border-top-color:#343e43!important;color:#aeb6b8!important}footer h4{colo
 .sheet{background:#1b252b!important;border-top-color:#dfb65e!important}.s-head h3,.line .n,.tot{color:#f5f5f2!important}.s-head,.line,.s-form{border-color:#3b454b!important}.s-form input,.s-form textarea{background:#263239!important;border-color:#46535a!important;color:#fff!important}.s-form label,.line .v,.small{color:#b5bec0!important}
 .send{background:#dfb65e!important;color:#171d21!important}.send:hover{background:#edc875!important}
 @media(max-width:600px){.panel{background:#1a2227!important}.panel .group{background:#202a30!important}.panel .card{background:#303b42!important}}
+
+/* SUPREMA FINAL size selector override */
+.szs{display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:5px!important;margin:6px 0 9px!important}
+.szs::before{content:"اختار المقاس";grid-column:1/-1;color:#b9c1c2;font-size:.68rem;font-weight:700;text-align:right;padding:0 2px}
+.sz{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;min-height:42px!important;padding:5px 2px!important;border:1px solid #46545a!important;border-radius:9px!important;background:#242e33!important;cursor:pointer!important;box-shadow:none!important}
+.sz span{font-size:clamp(.61rem,2.4vw,.74rem)!important;color:#e0e4e2!important;font-weight:700!important;white-space:nowrap!important}
+.sz b{font-size:clamp(.71rem,2.7vw,.86rem)!important;color:#e2b85f!important;font-weight:800!important;white-space:nowrap!important}
+.sz:hover{border-color:#d9ad55!important;background:#303a3f!important}
+.sz.on{background:#dfb65e!important;border-color:#f0d28e!important;box-shadow:0 2px 8px rgba(217,173,85,.16)!important}
+.sz.on span,.sz.on b{color:#171d21!important}
+@media(max-width:360px){.szs{gap:3px!important}.sz{min-height:39px!important;padding:4px 1px!important}.sz span{font-size:.58rem!important}.sz b{font-size:.68rem!important}}
 </style>
 </head>
 <body>
