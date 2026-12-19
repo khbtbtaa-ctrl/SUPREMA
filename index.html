@@ -460,15 +460,15 @@ footer a{color:#9b7626}
   .p-head small{font-size:.72rem;padding:4px 9px}
 }
 
-/* Final menu contrast and category-heading refinement */
+/* Final menu contrast: cool restaurant palette, no cream */
 .panel{
   background:#20384b!important;
-  border:1px solid rgba(226,189,99,.28);
+  border:1px solid rgba(226,189,99,.32);
   border-radius:22px!important;
   padding:20px 16px 26px!important;
-  box-shadow:0 12px 30px rgba(24,54,74,.12);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
 }
-.panel .p-head{border-bottom-color:rgba(226,189,99,.35)!important}
+.panel .p-head{border-bottom-color:rgba(226,189,99,.4)!important}
 .panel .p-head h2{
   color:#fff!important;background:transparent!important;padding:0!important;
   border-radius:0!important;text-shadow:none!important;
@@ -480,27 +480,35 @@ footer a{color:#9b7626}
   content:"";display:block;width:52px;height:3px;margin-top:5px;
   border-radius:4px;background:#e2bd63;
 }
-.panel .p-head small{background:rgba(255,255,255,.12)!important;color:#f2dfb2!important}
+.panel .p-head small{background:rgba(255,255,255,.1)!important;color:#f2dfb2!important}
 .panel .group{
-  background:rgba(255,253,249,.96)!important;border-color:rgba(255,255,255,.8)!important;
+  background:rgba(14,31,44,.82)!important;
+  border:1px solid rgba(226,189,99,.28)!important;
+  border-radius:18px!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.14)!important;
+}
+.panel .g-name{
+  background:#e2bd63!important;color:#172d3d!important;
+  border-radius:8px!important;font-weight:800!important;
 }
 .panel .card{
-  background:rgba(255,255,255,.94)!important;
+  background:#f1f4f6!important;
+  border:1px solid #d9e0e5!important;
   transition:background .22s ease,transform .22s ease,box-shadow .22s ease,border-color .22s ease;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 .panel .card:hover{
   background:#fff!important;transform:translateY(-4px);border-color:#d9ad43!important;
-  box-shadow:0 13px 28px rgba(24,54,74,.16)!important;
+  box-shadow:0 13px 28px rgba(0,0,0,.2)!important;
 }
 .tab{transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
-.tab:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(10,25,35,.18)}
+.tab:hover{transform:translateY(-3px);box-shadow:0 7px 16px rgba(0,0,0,.2)}
 @media(max-width:600px){
  .panel{padding:14px 10px 22px!important;border-radius:18px!important}
  .panel .p-head h2{font-size:1.75rem!important}
+ .panel .group{padding:12px 8px 8px!important}
 }
-
 </style>
 </head>
 <body>
