@@ -386,6 +386,36 @@ footer a{color:#9b7626}
 }
 @media(max-width:360px){.grid{grid-template-columns:1fr}.card{padding:14px}.addb{font-size:.8rem}}
 
+
+/* SUPREMA: cleaner category navigation and clearer product choices */
+.tab{gap:0}
+.tab-icon{display:none!important}
+.ct h3{font-size:1.38rem;line-height:1.4;letter-spacing:0}
+.sz{padding:10px 4px 11px;gap:2px}
+.sz span{font-size:.82rem;font-weight:700}
+.sz b{font-size:1.28rem}
+.addb{background:#20384b;color:#fff;border:1px solid #20384b;gap:10px;padding:0 13px;font-size:.84rem;box-shadow:0 4px 12px rgba(32,56,75,.14)}
+.addb i{background:transparent;color:#f2d27f;border-right:1px solid rgba(242,210,127,.48);border-radius:0;padding:2px 0 2px 2px;font-size:.9rem;font-weight:800}
+.addb:hover{background:#29495f;border-color:#29495f}
+.addb.ok{background:#37634e;border-color:#37634e}
+@media(max-width:680px){
+ .tab{font-size:.84rem;font-weight:800}
+ .ct h3{font-size:1.13rem;line-height:1.45}
+ .sz{padding:8px 2px 9px;gap:2px}
+ .sz span{font-size:.72rem}
+ .sz b{font-size:1.08rem}
+ .addb{height:40px;gap:7px;padding:0 8px;font-size:.73rem}
+ .addb svg{width:16px;height:16px}
+ .addb i{font-size:.78rem;padding:2px 0 2px 1px}
+ .qs{height:40px}
+ .qs button{width:29px}
+}
+@media(max-width:360px){
+ .ct h3{font-size:1.2rem}
+ .sz span{font-size:.76rem}
+ .sz b{font-size:1.12rem}
+}
+
 </style>
 </head>
 <body>
@@ -545,7 +575,7 @@ const save=()=>{try{localStorage.setItem("suprema_cart3",JSON.stringify(cart))}c
 const tabsEl=$("#tabs"),contentEl=$("#content");
 MENU.forEach((c,ci)=>{
   const b=document.createElement("button");
-  b.className="tab"+(ci==0?" on":"");b.dataset.id=c.id;const tabIcons={pizza:"◉",fatayer:"✦",tortilla:"▤",crepe:"❋"};b.innerHTML='<span class="tab-icon" aria-hidden="true">'+tabIcons[c.id]+'</span><span>'+c.t+'</span>';
+  b.className="tab"+(ci==0?" on":"");b.dataset.id=c.id;b.textContent=c.t;
   tabsEl.appendChild(b);
 
   const p=document.createElement("section");
