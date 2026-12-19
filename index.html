@@ -161,6 +161,8 @@ footer a{display:block;color:var(--orange);text-decoration:none;direction:ltr;te
 .qty button{width:28px;height:28px;border:1px solid #555;border-radius:8px;font-weight:800;line-height:1}
 .qty button:hover{background:var(--orange);color:#111;border-color:var(--orange)}
 .line .p{font-weight:800;color:var(--orange);white-space:nowrap}
+.line .remove{flex:none;width:28px;height:28px;border:1px solid #744;border-radius:8px;color:#ff7777;font-size:1.25rem;line-height:1;display:grid;place-items:center;align-self:center}
+.line .remove:hover{background:#8b2020;color:#fff;border-color:#8b2020}
 .s-form{padding:10px 18px 18px;border-top:1px solid var(--line);overflow-y:auto;max-height:56vh}
 .s-form label{display:block;font-size:.8rem;font-weight:600;color:var(--mute);margin:8px 0 3px}
 .s-form input,.s-form textarea{width:100%;padding:9px 12px;background:#262626;border:1px solid #444;border-radius:8px;color:#fff;font-size:.95rem}
@@ -466,11 +468,13 @@ function renderCart(pop){
   $("#cartBody").innerHTML=count?ids.map(k=>{const i=cart[k];
     return `<div class="line"><div><div class="n">${i.n}</div>${i.l?`<div class="v">${i.l}</div>`:""}
     <div class="qty"><button data-k="${k}" data-d="1">+</button><span>${i.q}</span><button data-k="${k}" data-d="-1">&minus;</button></div></div>
-    <div class="p">${fmt(i.p*i.q)}</div></div>`}).join(""):`<div class="empty">السلة فاضية.</div>`;
+    <div style="display:flex;align-items:center;gap:9px"><div class="p">${fmt(i.p*i.q)}</div><button class="remove" data-remove="${k}" aria-label="حذف الصنف" title="حذف الصنف">×</button></div></div>`}).join(""):`<div class="empty">السلة فاضية.</div>`;
   badges();
   if(!count)closeC();
 }
 $("#cartBody").addEventListener("click",e=>{
+  const remove=e.target.closest("button[data-remove]");
+  if(remove){delete cart[remove.dataset.remove];save();renderCart();return}
   const b=e.target.closest("button[data-k]");if(!b)return;
   const k=b.dataset.k;cart[k].q+=+b.dataset.d;
   if(cart[k].q<=0)delete cart[k];
