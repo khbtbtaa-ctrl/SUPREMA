@@ -1021,19 +1021,32 @@ $("#send").onclick=()=>{
   err.textContent="";
   const ids=Object.keys(cart);
   const total=ids.reduce((a,k)=>a+cart[k].q*cart[k].p,0);
-  let m="🍕 *SUPREMA | طلب جديد*\\n";
-  m+="━━━━━━━━━━━━━━━━━━\\n";
-  m+="🧾 *تفاصيل الطلب*\\n";
-  ids.forEach((k,i)=>{const c=cart[k];m+=`\\n*${i+1}. ${c.n}*${c.l?" — "+c.l:""}\\n   الكمية: ${c.q}  |  السعر: ${c.q*c.p} جنيه\\n`});
-  m+="\\n━━━━━━━━━━━━━━━━━━\\n";
-  m+=`💰 *الإجمالي: ${total} جنيه*\\n`;
-  m+="_(غير شامل التوصيل)_\\n";
-  m+="━━━━━━━━━━━━━━━━━━\\n";
-  m+="📍 *بيانات العميل*\\n";
-  m+=`👤 الاسم: ${name}\\n📞 الموبايل: ${phone}\\n🏠 العنوان: ${addr}\\n`;
-  if(note)m+=`📝 ملاحظات: ${note}\\n`;
-  m+="━━━━━━━━━━━━━━━━━━\\n";
-  m+="شكراً لاختيارك SUPREMA ❤️";
+  const messageLines = [
+    "🍕 SUPREMA | طلب جديد",
+    "━━━━━━━━━━━━━━━━━━",
+    "🧾 تفاصيل الطلب",
+    ...ids.flatMap((k,i)=>{
+      const c=cart[k];
+      return [
+        "",
+        `${i+1}. ${c.n}${c.l?" — "+c.l:""}`,
+        `   الكمية: ${c.q}  |  السعر: ${c.q*c.p} جنيه`
+      ];
+    }),
+    "",
+    "━━━━━━━━━━━━━━━━━━",
+    `💰 الإجمالي: ${total} جنيه`,
+    "(غير شامل التوصيل)",
+    "━━━━━━━━━━━━━━━━━━",
+    "📍 بيانات العميل",
+    `👤 الاسم: ${name}`,
+    `📞 الموبايل: ${phone}`,
+    `🏠 العنوان: ${addr}`,
+    ...(note ? [`📝 ملاحظات: ${note}`] : []),
+    "━━━━━━━━━━━━━━━━━━",
+    "شكراً لاختيارك SUPREMA ❤️"
+  ];
+  const m = messageLines.join("\n");
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,"_blank");
 };
 renderCart();
