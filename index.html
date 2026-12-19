@@ -633,6 +633,25 @@ footer{scroll-margin-top:90px}
  .site-nav a{font-size:.63rem;padding:6px 5px}
  .site-nav .nav-order{padding:6px 8px}
 }
+
+/* Navigation alignment and working destinations */
+html,body{max-width:100%;overflow-x:hidden}
+.top{width:100%;min-width:0}
+.site-nav{min-width:0;flex-shrink:1}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center}
+#content{scroll-margin-top:100px}
+#contact{scroll-margin-top:90px}
+@media(max-width:600px){
+ .top{height:auto;min-height:68px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding-top:8px;padding-bottom:9px}
+ .brand{margin-inline:auto}
+ .site-nav{width:100%;max-width:100%;justify-content:center;flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none}
+ .site-nav::-webkit-scrollbar{display:none}
+ .site-nav a{flex:0 0 auto;font-size:.72rem;padding:7px 9px}
+ .site-nav .nav-order{padding:7px 12px}
+}
+@media(max-width:380px){
+ .site-nav a{font-size:.66rem;padding:6px 7px}
+}
 </style>
 </head>
 <body>
@@ -647,7 +666,7 @@ footer{scroll-margin-top:90px}
       <a href="#top">الرئيسية</a>
       <a href="#menuArea">المنيو</a>
       <a href="#contact">تواصل معنا</a>
-      <a class="nav-order" href="#menuArea">اطلب الآن</a>
+      <a class="nav-order" href="#content">اطلب الآن</a>
     </nav>
   </div>
 </div>
@@ -678,7 +697,7 @@ footer{scroll-margin-top:90px}
 
 <div class="wrap search-wrap"><label class="search-box" for="menuSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="menuSearch" type="search" placeholder="بتدور على إيه؟ ابحث عن صنفك..." autocomplete="off"><button type="button" id="clearSearch" aria-label="مسح البحث">×</button></label><div class="search-hint" id="searchHint">ابحث باسم الصنف في كل أقسام المنيو</div></div><main class="wrap" id="content"></main>
 
-<footer>
+<footer id="contact">
   <div class="wrap f">
     <div><h4>سوبريما</h4>بيتزا · فطائر · تورتيلا · كريبات<br>الأسعار بالجنيه المصري</div>
     <div><h4>خدمة التوصيل</h4>
