@@ -52,10 +52,12 @@ input,textarea{font-family:inherit}
 .go-menu:hover svg{transform:translateY(3px)}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 
-.hero-photo{position:relative;width:min(420px,100%);aspect-ratio:4/3;margin:auto;border-radius:26px;overflow:hidden;border:1px solid #393b3e;box-shadow:0 22px 55px rgba(0,0,0,.38)}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,.13),transparent 55%,rgba(0,0,0,.22));pointer-events:none}
-.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
-.hero-photo:hover img{transform:scale(1.035)}
+.hero-mark{position:relative;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid #393b3e;border-radius:26px;background:radial-gradient(ellipse at center,#29251d 0%,#1b1d20 58%,#151619 100%);overflow:hidden}
+.hero-mark::before,.hero-mark::after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(245,166,35,.16);border-radius:50%}
+.hero-mark::after{width:230px;height:230px}
+.hero-mark span{font-family:Arial,sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:3px;color:var(--orange);z-index:1}
+.hero-mark b{font-size:.95rem;color:#d4d0c8;z-index:1}
+.hero-mark i{font-style:normal;color:var(--orange);font-size:1.5rem;z-index:1}
 .art .ring{position:absolute;inset:0;border-radius:50%;background:#1f1f1f;animation:ringIn .8s both}
 .art .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed var(--orange);opacity:.7;animation:spin 40s linear infinite}
 @keyframes ringIn{from{transform:scale(.3);opacity:0}}
@@ -97,10 +99,8 @@ input,textarea{font-family:inherit}
 .card:hover{border-color:#555a61;box-shadow:0 9px 24px rgba(0,0,0,.18)}
 .card.in{opacity:1;transform:none}
 .card.has{border-color:var(--orange)}
-.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
-.food-info{display:flex;align-items:center;gap:11px;min-width:0}
-.food-thumb{width:58px;height:58px;flex:none;object-fit:cover;border-radius:12px;border:1px solid #41444a;background:#292c31}
-.ct h3{font-size:.98rem;font-weight:700;line-height:1.55;letter-spacing:-.2px}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct h3{font-size:1rem;font-weight:700;line-height:1.55;letter-spacing:-.2px}
 .inb{display:none;background:#fff;color:#111;font-size:.72rem;font-weight:800;padding:1px 10px;border-radius:10px;white-space:nowrap}
 .card.has .inb{display:inline-block}
 .szs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
@@ -187,7 +187,7 @@ footer a{display:block;color:var(--orange);text-decoration:none;direction:ltr;te
   .p-head h2{font-size:1.45rem}
   .hero-in{grid-template-columns:1fr;text-align:center}
   .hero p{margin-inline:auto}
-  .hero-photo{order:-1;width:min(360px,92vw);aspect-ratio:16/10}
+  .hero-mark{order:-1;width:min(360px,92vw);min-height:190px}
   .hero{padding-top:18px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -215,7 +215,7 @@ footer a{display:block;color:var(--orange);text-decoration:none;direction:ltr;te
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
     </div>
-    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="بيتزا سوبريما" fetchpriority="high"></div>
+    <div class="hero-mark" aria-hidden="true"><span>SUPREMA</span><b>طعم يستاهل التجربة</b><i>✦</i></div>
   </div>
 </section>
 
@@ -365,9 +365,8 @@ MENU.forEach((c,ci)=>{
     g.items.forEach((it,ii)=>{
       const key=`${c.id}-${gi}-${ii}`;
       const base=it.v?it.v[0].p:it.p;
-      const foodPhotos={pizza:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=180&h=180&q=78",fatayer:"https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=180&h=180&q=78",tortilla:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=180&h=180&q=78",crepe:"https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=180&h=180&q=78"};
       h+=`<article class="card" data-key="${key}" data-sel="0" data-q="1">
-        <div class="ct"><div class="food-info"><img class="food-thumb" src="${foodPhotos[c.id]}" alt="${it.n}" loading="lazy"><h3>${it.n}</h3></div><span class="inb"></span></div>
+        <div class="ct"><h3>${it.n}</h3><span class="inb"></span></div>
         ${it.v?`<div class="szs" style="--n:${it.v.length}">${it.v.map((v,vi)=>`<button class="sz${vi==0?" on":""}" data-vi="${vi}"><span>${v.l}</span><b>${v.p}</b></button>`).join("")}</div>`
               :`<div class="one"><b>${it.p}</b> ج</div>`}
         <div class="buy">
